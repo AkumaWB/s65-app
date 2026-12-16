@@ -37,7 +37,7 @@ document.getElementById('f').onsubmit=async e=>{e.preventDefault();const p=docum
 async function openPage(name){const st=document.getElementById('st');st.textContent='Opening…';try{const html=await decrypt(name,getPass());document.open();document.write(html);document.close();}catch(x){st.textContent='Could not open. If you are offline, open each page once while online so it is stored.';}}
 // updates arrive by themselves (Wafi 16 Dec 2026): look for a new version at every open and every return to the app, and reload once when it has taken over
 if('serviceWorker' in navigator){const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!rl){rl=true;location.reload()}});
- navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(reg=>{const st=document.getElementById('st');if(st)st.textContent='Stored for offline use. Version 2026-12-16b.';reg.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})})}).catch(()=>{});}
+ navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(reg=>{const st=document.getElementById('st');if(st)st.textContent='Stored for offline use. Version 2026-12-16c.';reg.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})})}).catch(()=>{});}
 // his own link carries the key after #k= so he is never asked: it unlocks, is kept on the device, and is removed from the address
 (async()=>{const m=location.hash.match(/k=([^&]+)/);if(m){const p=decodeURIComponent(m[1]);try{await decrypt('crash',p);try{localStorage.setItem('s65-pass',p)}catch(x){}}catch(x){}try{history.replaceState(null,'',location.pathname)}catch(x){}}show()})();
 show();
@@ -47,7 +47,7 @@ window.addEventListener('s65sync',e=>syLine(e.detail));
 <button type="button" id="s65zo" aria-label="Smaller text" style="all:unset;cursor:pointer;color:#fff;font:700 15px -apple-system,sans-serif;padding:9px 13px">A&minus;</button>
 <button type="button" id="s65zr" aria-label="Normal size" style="all:unset;cursor:pointer;color:#fff;opacity:.85;font:600 11px -apple-system,sans-serif;min-width:34px;text-align:center;padding:9px 0">100%</button>
 <button type="button" id="s65zi" aria-label="Larger text" style="all:unset;cursor:pointer;color:#fff;font:700 19px -apple-system,sans-serif;padding:7px 13px">A+</button></div>
-<style>.hlbar,.player,.readmenu,.selpill,.notice,#bar,#nav{font-size:calc(1em / var(--s65z,1))}body:not(.text) #pages{overflow-x:auto;-webkit-overflow-scrolling:touch}body:not(.text) #pages .pg{width:calc(100% * var(--s65z,1))}</style>
+<style>body:has(#player:not([hidden])) #s65zoom{bottom:calc(max(12px,env(safe-area-inset-bottom,0px)) + 124px)!important}.hlbar,.player,.readmenu,.selpill,.notice,#bar,#nav{font-size:calc(1em / var(--s65z,1))}body:not(.text) #pages{overflow-x:auto;-webkit-overflow-scrolling:touch}body:not(.text) #pages .pg{width:calc(100% * var(--s65z,1))}</style>
 <script>(function(){
 var CHROME=/\.hlbar|\.player|\.readmenu|\.selpill|\.notice|#bar|#nav|#where|#wP|#wT|#s65/,STEPS=[0.8,0.9,1,1.15,1.3,1.5,1.75,2,2.3,2.6],K='s65-zoom',root=document.documentElement;
 function get(){try{var v=parseFloat(localStorage.getItem(K));return v>0?v:1}catch(e){return 1}}
