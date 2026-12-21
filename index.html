@@ -39,7 +39,7 @@ document.getElementById('f').onsubmit=async e=>{e.preventDefault();const p=docum
 async function openPage(name){const st=document.getElementById('st');st.textContent='Opening…';try{const html=await decrypt(name,getPass());document.open();document.write(html);document.close();}catch(x){st.textContent='Could not open. If you are offline, open each page once while online so it is stored.';}}
 // updates arrive by themselves (Wafi 16 Dec 2026): look for a new version at every open and every return to the app, and reload once when it has taken over
 if('serviceWorker' in navigator){const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!rl){rl=true;location.reload()}});
- navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(reg=>{const st=document.getElementById('st');if(st)st.textContent='Stored for offline use. Version 2026-12-20-u2.';reg.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})})}).catch(()=>{});}
+ navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(reg=>{const st=document.getElementById('st');if(st)st.textContent='Stored for offline use. Version 2026-12-21b.';reg.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})})}).catch(()=>{});}
 // his own link carries the key after #k= so he is never asked: it unlocks, is kept on the device, and is removed from the address
 (async()=>{const m=location.hash.match(/k=([^&]+)/);if(m){const p=decodeURIComponent(m[1]);try{await decrypt('crash',p);try{localStorage.setItem('s65-pass',p)}catch(x){}}catch(x){}try{history.replaceState(null,'',location.pathname)}catch(x){}}show()})();
 show();
@@ -51,7 +51,7 @@ window.addEventListener('s65sync',e=>syLine(e.detail));
 <button type="button" id="s65zi" aria-label="Larger text" style="all:unset;cursor:pointer;color:#fff;font:700 19px -apple-system,sans-serif;padding:7px 13px">A+</button></div>
 <style>body:has(#player:not([hidden])) #s65zoom{bottom:calc(max(12px,env(safe-area-inset-bottom,0px)) + 124px)!important}.hlbar,.player,.readmenu,.selpill,.notice,#bar,#nav{font-size:calc(1em / var(--s65z,1))}body:not(.text) #pages{overflow-x:auto;-webkit-overflow-scrolling:touch}body:not(.text) #pages .pg{width:calc(100% * var(--s65z,1))}</style>
 <script>(function(){
-var CHROME=/\.hlbar|\.player|\.readmenu|\.selpill|\.notice|#bar|#nav|#where|#wP|#wT|#s65/,STEPS=[0.8,0.9,1,1.15,1.3,1.5,1.75,2,2.3,2.6],K='s65-zoom',root=document.documentElement;
+var CHROME=/#s65dock|\.hlbar|\.player|\.readmenu|\.selpill|\.notice|#bar|#nav|#where|#wP|#wT|#s65/,STEPS=[0.8,0.9,1,1.15,1.3,1.5,1.75,2,2.3,2.6],K='s65-zoom',root=document.documentElement;
 function get(){try{var v=parseFloat(localStorage.getItem(K));return v>0?v:1}catch(e){return 1}}
 function rewrite(rules){for(var i=0;i<rules.length;i++){var r=rules[i];try{if(r.cssRules&&r.cssRules.length)rewrite(r.cssRules);if(r.style&&/^[0-9.]+(px|rem)$/.test(r.style.fontSize)&&!CHROME.test(r.selectorText||''))r.style.fontSize='calc('+r.style.fontSize+' * var(--s65z,1))'}catch(e){}}}
 try{for(var i=0;i<document.styleSheets.length;i++){try{rewrite(document.styleSheets[i].cssRules)}catch(e){}}}catch(e){}
@@ -66,4 +66,31 @@ function step(d){var z=get(),i=0,best=9;for(var k=0;k<STEPS.length;k++){var df=M
 document.getElementById('s65zo').onclick=function(e){e.stopPropagation();step(-1)};document.getElementById('s65zi').onclick=function(e){e.stopPropagation();step(1)};
 document.getElementById('s65zr').onclick=function(e){e.stopPropagation();set(1,true)};
 set(get(),false);
+})();</script><div id="s65dock" role="toolbar" aria-label="Page tools"><div id="s65dp"></div><div id="s65dr"><div id="s65dl"></div><div id="s65dz"></div></div></div>
+<style>
+#s65dock{position:fixed;left:0;right:0;bottom:0;z-index:98;background:var(--bg,Canvas);border-top:1px solid var(--line,rgba(128,128,128,.35));padding:6px max(10px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(10px,env(safe-area-inset-left,0px));font-size:calc(1em / var(--s65z,1));-webkit-user-select:none;user-select:none}
+#s65dr{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#s65dl,#s65dz{display:flex;align-items:center;gap:6px;min-width:0}
+#s65dock .hlbar{position:static!important;gap:6px}
+#s65dock .hlbar button{box-shadow:none;min-height:36px;padding:8px 11px}
+#s65dock #s65zoom,#s65dock #s65home{position:static!important;box-shadow:none!important}
+#s65dock #s65home{min-height:36px;box-sizing:border-box;display:flex;align-items:center;padding:8px 12px!important;font-size:15px!important}
+#s65dock .player{position:static!important;transform:none!important;max-width:none!important;box-shadow:none!important;background:transparent!important;color:var(--ink,CanvasText)!important;justify-content:center;border-radius:0;padding:0 0 6px;margin:0 0 6px;border-bottom:1px solid var(--line,rgba(128,128,128,.35))}
+#s65dock .player button{min-height:36px;min-width:40px}
+#s65dp:empty{display:none}
+html{scroll-padding-bottom:calc(var(--s65d,60px) + 12px)}
+body{padding-bottom:calc(var(--s65d,60px) + 18px)!important}
+.notice,.askp,.readmenu{bottom:calc(var(--s65d,60px) + 8px)!important}
+@media (max-width:430px){#s65dock #s65zr{display:none}#s65dock #s65zo,#s65dock #s65zi{padding-left:11px!important;padding-right:11px!important}}
+@media print{#s65dock{display:none}}
+</style>
+<script>(function(){var d=document,dock=d.getElementById('s65dock'),L=d.getElementById('s65dl'),Z=d.getElementById('s65dz'),P=d.getElementById('s65dp');
+function size(){d.documentElement.style.setProperty('--s65d',dock.offsetHeight+'px')}
+function gather(){var h=d.querySelector('.hlbar'),p=d.getElementById('player'),z=d.getElementById('s65zoom'),m=d.getElementById('s65home');
+ if(h&&h.parentNode!==L)L.appendChild(h);if(p&&p.parentNode!==P)P.appendChild(p);if(z&&z.parentNode!==Z)Z.appendChild(z);
+ if(m&&m.parentNode!==Z){m.setAttribute('aria-label','Series 65 home');m.textContent='\u2302';Z.appendChild(m)}
+ var a=d.getElementById('askbtn');if(a&&innerWidth<=430&&a.textContent!=='Ask'){a.setAttribute('aria-label','Ask Gordon');a.textContent='Ask'}size()}
+gather();d.addEventListener('DOMContentLoaded',gather);addEventListener('load',gather);addEventListener('resize',size);
+try{new ResizeObserver(size).observe(dock)}catch(e){}
+try{new MutationObserver(function(){if(d.querySelector('body>.hlbar,body>#player'))gather();size()}).observe(d.body,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden']})}catch(e){}
 })();</script></body></html>
